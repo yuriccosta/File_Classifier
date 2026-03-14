@@ -4,24 +4,38 @@ import ollama as ol
 import json
 
 category = """
-- Computação: Prioridade ALTA. Qualquer arquivo sobre programação (ex: .py, .deb), eletrônica (ex: PCB, circuitos), matemática (ex: álgebra), inteligência artificial (ex: mnist) ou componentes de hardware.
-- RPG_e_Jogos: Prioridade ALTA. Qualquer arquivo relacionado a jogos (ex: doom), sistemas de RPG (ex: blades in the dark), mundos ficcionais ou mapas (ex: Eternia).
-- Vídeos: Arquivos de mídia com extensão .mp4, .mkv, etc.
-- Documentos: APENAS textos e PDFs genéricos de leitura, atas de reunião, panfletos políticos e exercícios. Se for de Computação ou RPG, NÃO coloque aqui.
-- Gerais: Tudo que sobrar e não se encaixar em nada acima.
+PASTAS ESTRITAMENTE PERMITIDAS:
+- Computação
+- RPG_e_Jogos
+- Vídeos
+- Documentos
+- Gerais
+
+LÓGICA DE CLASSIFICAÇÃO:
+- Use "Computação" para: arquivos de programação (.py, .deb), eletrônica (PCB, circuitos), matemática ou hardware.
+- Use "RPG_e_Jogos" para: arquivos de jogos (doom), RPG (blades in the dark), mapas ou mundos ficcionais.
+- Use "Vídeos" para: arquivos de mídia como .mp4 e .mkv.
+- Use "Documentos" para: PDFs de leitura, textos, planilhas e atas. (NÃO use se for de Computação ou RPG).
+- Use "Gerais" para: Qualquer coisa que não se encaixe nas regras acima.
 """
 
 def getBestOrganization(files: str):
 
     system_rule = f"""
     Você é um organizador de arquivos automatizado.
-    Sua tarefa é analisar os nomes dos arquivos fornecidos e categorizá-los em pastas lógicas.
-    Retorne ESTRITAMENTE um objeto JSON onde a chave é o nome do arquivo e o valor é o nome da pasta sugerida.
+    Sua tarefa é classificar os arquivos lendo as regras abaixo.
     
-    REGRA CRÍTICA: Você DEVE classificar os arquivos usando APENAS os seguintes nomes de pastas exatos:
     {category}
+    REGRA CRÍTICA DE FORMATAÇÃO:
+    O seu retorno DEVE OBRIGATORIAMENTE seguir este exato formato de exemplo. 
+    A chave é SEMPRE o nome do arquivo. NÃO agrupe os arquivos em listas.
 
-    Nunca invente categorias novas. Não adicione nenhum texto antes ou depois do JSON.
+    EXEMPLO DE RESPOSTA ESPERADA:
+    {{
+        "arquivo1.pdf": "Documentos",
+        "script.py": "Computação",
+        "video.mp4": "Vídeos"
+    }}
     """
 
 
