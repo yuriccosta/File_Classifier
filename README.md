@@ -1,10 +1,5 @@
 # Classifier
 
-A ideia do projeto é 
-
-
-# Classifier
-
 Projeto simples para organizar arquivos locais usando regras definidas pelo usuário.
 
 Resumo
