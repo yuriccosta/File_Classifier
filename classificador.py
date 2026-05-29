@@ -31,13 +31,18 @@ def getBestOrganization(files: str):
     {category}
 
     REGRA CRÍTICA DE FORMATAÇÃO:
-    Retorne ESTRITAMENTE um objeto JSON. Não crie listas dentro do JSON. Use este esquema estrutural como base:
+    Retorne ESTRITAMENTE um objeto JSON. 
+    A chave do JSON DEVE ser o NÚMERO DE IDENTIFICAÇÃO (ID) do arquivo que eu enviei. NÃO use o nome do arquivo como chave.
 
-    {{
-        "nome_exato_do_arquivo.extensao": "Nome_da_Pasta_Escolhida"
-    }}
-    MANTENHA OS NOMES DOS ARQUIVOS EXATAMENTE COMO FORAM ENVIADOS. 
-    NUNCA altere os espaços em branco. NÃO substitua espaços por "%20" ou "_".
+    EXEMPLO DE ENTRADA DO USUÁRIO:
+    0: relatorio final faculdade.pdf
+    1: foto_praia.jpeg
+
+    EXEMPLO DE RESPOSTA ESPERADA:
+    {
+        "0": "Computação",
+        "1": "Gerais"
+    }
     """
 
 
@@ -92,12 +97,19 @@ def main():
             and not file.name.endswith('.part')]
     
     print("Arquivos lidos")
+    print(files)
 
     size = 5
-    
+
     for i in range(0, len(files), size):
         print(i, ": " , end='')
-        jsonResponse = getBestOrganization(str(files[i: i + size]))
+
+        currentBatch = files[i: i + size]
+
+        filesListed = "\n".join([f"{i}: {name}" for i, name in enumerate(currentBatch)])
+        print(filesListed)
+
+        jsonResponse = getBestOrganization(filesListed)
         print(jsonResponse)
         Organize(jsonResponse, folder)
 
